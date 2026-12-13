@@ -1,0 +1,8 @@
+{
+  "ac_root": "E:\\SteamLibrary\\steamapps\\common\\assettocorsa",
+  "presets_dir": "C:\\Users\\Admin\\AppData\\Local\\AcTools Content Manager\\Presets\\Custom Showroom",
+  "default_preset": "++1",
+  "cache_dir": "C:\\AC-Showroom-Web\\cache",
+  "host": "0.0.0.0",
+  "port": 8765
+}
