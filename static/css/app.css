@@ -1,0 +1,302 @@
+:root {
+  --bg: #16171a;
+  --panel: rgba(22, 23, 26, 0.94);
+  --line: rgba(255, 255, 255, 0.09);
+  --text: #e8e8ea;
+  --muted: #9a9ca3;
+  --accent: #e2b04a;
+  --accent-dark: #8a6a24;
+  --radius: 10px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.35 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  outline: none;
+  cursor: grab;
+}
+#view:active { cursor: grabbing; }
+
+[hidden] { display: none !important; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(30, 31, 35, 0.78);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.btn:hover { background: rgba(48, 49, 55, 0.9); }
+.btn.primary { border-color: var(--accent-dark); }
+.btn.icon { width: 38px; padding: 0; justify-content: center; }
+.btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#topbar {
+  position: fixed;
+  top: calc(10px + var(--safe-top));
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 10;
+}
+#topbar > * { pointer-events: auto; }
+#topbar .spacer { flex: 1 1 0; min-width: 0; pointer-events: none; }
+#topbar .btn { flex: 0 0 auto; }
+
+#car-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 1 auto;
+  min-width: 0;
+  padding: 4px 12px 4px 8px;
+  border-radius: var(--radius);
+  background: rgba(22, 23, 26, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+#car-badge { width: 34px; height: 34px; object-fit: contain; flex: 0 0 auto; }
+#car-title > div { min-width: 0; }
+#car-name {
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#car-sub {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.popup {
+  position: fixed;
+  top: calc(58px + var(--safe-top));
+  right: 10px;
+  width: min(320px, calc(100vw - 20px));
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.popup label { display: flex; flex-direction: column; gap: 6px; color: var(--muted); }
+.popup select {
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #222327;
+  color: var(--text);
+  font: inherit;
+  padding: 0 8px;
+}
+.muted { color: var(--muted); font-size: 12px; }
+
+#skins {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(8px + var(--safe-bottom));
+  display: flex;
+  gap: 8px;
+  padding: 6px 10px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  z-index: 10;
+  justify-content: safe center;
+}
+.skin {
+  flex: 0 0 auto;
+  width: 132px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(22, 23, 26, 0.8);
+  cursor: pointer;
+  padding: 0;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+.skin img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #222;
+}
+.skin span {
+  display: block;
+  padding: 3px 6px 4px;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.skin.active { border-color: var(--accent); }
+
+#panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(440px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  z-index: 30;
+  padding-top: var(--safe-top);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.panel-head { display: flex; gap: 8px; padding: 10px; }
+#search {
+  flex: 1;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #222327;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+#search:focus { border-color: var(--accent-dark); }
+#brands {
+  display: flex;
+  gap: 6px;
+  padding: 0 10px 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  flex: 0 0 auto;
+}
+.chip {
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #202125;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.chip.active { border-color: var(--accent); color: var(--accent); }
+#count { padding: 0 12px 6px; }
+#car-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 6px calc(10px + var(--safe-bottom));
+  overflow-y: auto;
+  flex: 1;
+}
+#car-list li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#car-list li:hover { background: rgba(255, 255, 255, 0.05); }
+#car-list li.active { background: rgba(226, 176, 74, 0.12); }
+#car-list li.nomodel { opacity: 0.45; }
+#car-list img {
+  width: 120px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #222;
+  flex: 0 0 auto;
+}
+#car-list .t { min-width: 0; }
+#car-list .n { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#car-list .m { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+#status {
+  position: fixed;
+  left: 50%;
+  bottom: calc(118px + var(--safe-bottom));
+  transform: translateX(-50%);
+  width: min(360px, calc(100vw - 40px));
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  z-index: 15;
+  pointer-events: none;
+}
+#status-text { font-size: 13px; margin-bottom: 6px; }
+#status .bar { height: 4px; border-radius: 2px; background: #2c2d32; overflow: hidden; }
+#status-bar { height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
+
+#error {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: min(460px, calc(100vw - 40px));
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: #2a1517;
+  border: 1px solid #6b2a2f;
+  color: #ffd9dc;
+  z-index: 40;
+  white-space: pre-line;
+}
+
+@media (max-width: 640px) {
+  #topbar { gap: 6px; }
+  .btn span { display: none; }
+  .btn.primary { width: 38px; padding: 0; justify-content: center; }
+  #car-name { font-size: 14px; }
+  #car-badge { width: 26px; height: 26px; }
+  .skin { width: 104px; }
+  #status { bottom: calc(100px + var(--safe-bottom)); }
+  #car-list img { width: 96px; height: 54px; }
+}

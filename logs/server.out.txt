@@ -1,0 +1,18 @@
+================================================================
+ Showroom web de Assetto Corsa
+================================================================
+ Autos:   E:\SteamLibrary\steamapps\common\assettocorsa\content\cars
+ Presets: C:\Users\Admin\AppData\Local\AcTools Content Manager\Presets\Custom Showroom
+
+ En este equipo:      http://localhost:8765
+ En la red local:     http://192.168.100.18:8765
+
+ Deje esta ventana abierta mientras use el showroom. Ctrl+C para cerrar.
+================================================================
+  2.2 s  /api/showroom/fb_rf2_photoscape/tex?name=hdrp_floor.dds&f=ctex&max=16384
+  3.9 s  /api/showroom/fb_rf2_photoscape/tex?name=hdrp_floor.dds&f=ctex&max=16384
+  3.9 s  /api/showroom/fb_rf2_photoscape/tex?name=hdrp_floor.dds&f=ctex&max=16384
+  2.2 s  /api/showroom/fb_rf2_photoscape/tex?name=hdrp.dds&f=ctex&max=16384
+  2.4 s  /api/showroom/fb_rf2_photoscape/tex?name=hdrp_floor.dds&f=ctex&max=16384
+  3.0 s  /api/showroom/fb_rf2_photoscape/tex?name=hdrp.dds&f=ctex&max=16384
+  3.1 s  /api/showroom/fb_rf2_photoscape/tex?name=hdrp_floor.dds&f=ctex&max=16384

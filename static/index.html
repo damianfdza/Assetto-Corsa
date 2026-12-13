@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#16171a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Showroom AC</title>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="view" tabindex="0"></canvas>
+
+<header id="topbar">
+  <button id="btn-cars" class="btn primary" title="Elegir auto">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    <span>Autos</span>
+  </button>
+  <div id="car-title">
+    <img id="car-badge" alt="" hidden>
+    <div>
+      <div id="car-name">Showroom de Assetto Corsa</div>
+      <div id="car-sub"></div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <button id="btn-home" class="btn icon" title="Vista inicial">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>
+  </button>
+  <button id="btn-full" class="btn icon" title="Pantalla completa">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+  </button>
+  <button id="btn-settings" class="btn icon" title="Ajustes">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+  </button>
+</header>
+
+<section id="settings" class="popup" hidden>
+  <label>Calidad
+    <select id="sel-quality">
+      <option value="maxima">Máxima (texturas originales)</option>
+      <option value="alta">Alta (hasta 2048 px)</option>
+      <option value="media">Media (hasta 1024 px)</option>
+    </select>
+  </label>
+  <label id="lbl-preset">Preset de CM
+    <select id="sel-preset"></select>
+  </label>
+  <div id="gpu-info" class="muted"></div>
+  <div id="lan-info" class="muted"></div>
+</section>
+
+<nav id="skins" hidden></nav>
+
+<aside id="panel" hidden>
+  <div class="panel-head">
+    <input id="search" type="search" placeholder="Buscar auto, marca o etiqueta…" autocomplete="off" spellcheck="false">
+    <button id="btn-close" class="btn icon" title="Cerrar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div id="brands"></div>
+  <div id="count" class="muted"></div>
+  <ul id="car-list"></ul>
+</aside>
+
+<div id="status" hidden>
+  <div id="status-text"></div>
+  <div class="bar"><div id="status-bar"></div></div>
+</div>
+<div id="error" hidden></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
