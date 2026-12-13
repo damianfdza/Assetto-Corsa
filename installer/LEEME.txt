@@ -1,0 +1,62 @@
+Showroom Web Local 1.0.0
+========================
+
+Muestra los autos de Assetto Corsa en el navegador, con el aspecto del Custom Showroom
+de Content Manager (preset ++1). Funciona en esta PC y en celulares u otros equipos
+conectados a la misma red.
+
+
+Abrir y cerrar
+--------------
+1. Abra el acceso directo "Showroom Web Local" del menú Inicio o del escritorio.
+2. Se abre una ventana negra (el servidor) y el navegador en http://localhost:8765
+3. En el celular, conectado a la misma Wi-Fi, abra http://<IP de esta PC>:8765
+   La ventana negra muestra la dirección exacta.
+4. Para cerrar el showroom, cierre la ventana negra.
+
+
+Si el celular no abre la página
+-------------------------------
+Falta el permiso del firewall de Windows. Haga clic derecho en "firewall-permitir.cmd"
+(en esta carpeta) y elija "Ejecutar como administrador".
+Para quitar ese permiso, haga lo mismo con "firewall-quitar.cmd".
+
+
+Configuración (config.json)
+---------------------------
+ac_root          Carpeta de Assetto Corsa. De ahí se leen content\cars y content\showroom.
+presets_dir      Carpeta de presets de Custom Showroom de Content Manager.
+                 Si está vacía o no existe, se usan los presets de incluidos\presets.
+default_preset   Preset con el que abre el showroom (++1).
+port             Puerto web (8765).
+
+Después de cambiar config.json, cierre la ventana negra y vuelva a abrir el showroom.
+También puede volver a ejecutar el instalador: conserva la caché y el puerto.
+
+
+Contenido de esta carpeta
+-------------------------
+python\               Python 3.12 con numpy y Pillow. No hace falta instalar Python.
+server\               Servidor web.
+static\               Página web y three.js.
+incluidos\presets\    Copia de los presets de Custom Showroom.
+incluidos\showroom\   Showroom del preset ++1 (fb_rf2_photoscape), por si falta en Assetto Corsa.
+cache\                Modelos y texturas ya convertidos. Se crea al usar el showroom y se puede borrar.
+fuente\               Copia del proyecto para modificarlo y volver a generar el instalador
+                      (instrucciones en fuente\README.md).
+
+Los autos y los demás showrooms se leen de la carpeta de Assetto Corsa.
+
+
+Licencia
+--------
+Ms-PL (LICENSE.txt). Partes del visor y del servidor están adaptadas de Content Manager / AcTools
+(https://github.com/gro-ove/actools), también Ms-PL. Incluye three.js (MIT), Python (PSF),
+numpy (BSD) y Pillow (MIT-CMU); sus licencias están en static\vendor\three y en python\.
+Proyecto independiente, sin relación con Kunos Simulazioni ni con Content Manager.
+
+
+Desinstalar
+-----------
+Configuración de Windows > Aplicaciones > Aplicaciones instaladas > Showroom Web Local > Desinstalar,
+o ejecute Desinstalar.exe de esta carpeta. No toca Assetto Corsa ni Content Manager.
